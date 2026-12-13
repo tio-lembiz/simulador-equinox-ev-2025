@@ -1,0 +1,10 @@
+{
+  "app": {
+    "title": "Equinox EV 2025 Simulator",
+    "agent_guide_title": "Agent Guide"
+  },
+  "zones": {
+    "empty": "Empty",
+    "viewport_welcome": "Select an icon on the screen to view its function and how to assist the customer."
+  }
+}

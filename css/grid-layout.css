@@ -1,0 +1,274 @@
+.simulator-wrapper {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background-color: var(--bg-outer);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.simulator-toolbar {
+  width: 100%;
+  max-width: 96vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.simulator-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.lang-switcher {
+  display: flex;
+  gap: 6px;
+}
+
+.screen-frame {
+  position: relative;
+  width: 100%;
+  max-width: 96vw;
+  max-height: calc(100dvh - 46px);
+  aspect-ratio: var(--sim-aspect-ratio);
+  background-color: #000000;
+  background-image: var(--bg-simulator-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border: none;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* El grid se monta encima de la imagen de fondo */
+.infotainment-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: var(--gap-main);
+}
+
+.panel-box {
+  background-color: var(--bg-panel);
+  border: var(--border-w) solid var(--border-wire);
+  box-sizing: border-box;
+}
+
+/* ================= COLUMNA IZQUIERDA ================= */
+.sidebar-left {
+  display: grid;
+  grid-template-rows: 1.35fr 1fr 1fr 0.55fr;
+  gap: var(--gap-main);
+  height: 100%;
+}
+
+.sidebar-top-box {
+  padding: 8px;
+  display: flex;
+}
+
+.placeholder-block.fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-slot-dark);
+}
+
+/* Grilla 3x2 */
+.sidebar-quick-grid {
+  padding: var(--pad-panel);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  background-color: var(--bg-panel);
+}
+
+.slot-btn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: var(--bg-slot-dark);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+
+
+.sidebar-mid-empty,
+.sidebar-bottom-empty {
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= COLUMNA DERECHA ================= */
+.main-column {
+  display: grid;
+  grid-template-rows:
+    var(--top-bar-h)
+    var(--sub-bar-h)
+    minmax(0, 1fr)
+    var(--bottom-bar-h);
+  gap: var(--gap-sub);
+  height: 100%;
+  min-width: 0;
+}
+
+/* Fila 1: Top Bar (6 izq + espacio + 7 der) */
+.top-bar {
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.top-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+.top-slot {
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--bg-slot-dark);
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+
+.top-bar-spacer {
+  flex: 1 1 auto;
+  min-width: 12px;
+}
+
+/* Fila 2: Sub-barra */
+.sub-bar {
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+}
+
+.sub-bar-segments {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.sub-seg {
+  height: 100%;
+  background-color: #b5b5b5;
+  border-radius: 1px;
+}
+
+/* Fila 3: Viewport Central + Rail "Empty" */
+.center-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--right-rail-w);
+  gap: var(--gap-main);
+  min-height: 0;
+  height: 100%;
+}
+
+.main-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  background-color: var(--bg-viewport);
+}
+
+.right-empty-rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.95rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+/* Fila 4: Bottom Bar con separadores diagonales */
+.bottom-bar {
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+}
+
+.bottom-track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.b-block {
+  background-color: var(--bg-slot-dark);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+
+.b-md { flex: 1 1 0; }
+.b-lg { flex: 1.35 1 0; }
+.b-xl { flex: 1.9 1 0; }
+
+/* Separadores diagonales / y \ */
+.b-slash {
+  position: relative;
+  flex: 0 0 14px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.b-slash::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 115%;
+  background-color: var(--slash-color);
+}
+
+.slash-fwd::after {
+  transform: translate(-50%, -50%) rotate(22deg);
+}
+
+.slash-back::after {
+  transform: translate(-50%, -50%) rotate(-22deg);
+}

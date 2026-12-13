@@ -1,0 +1,10 @@
+{
+  "app": {
+    "title": "Simulador Equinox EV 2025",
+    "agent_guide_title": "Guía para el agente"
+  },
+  "zones": {
+    "empty": "Vacío",
+    "viewport_welcome": "Selecciona un icono de la pantalla para ver su función y cómo guiar al cliente."
+  }
+}

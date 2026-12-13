@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Equinox EV 2025</title>
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/grid-layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="simulator-wrapper">
+    <!-- Barra superior externa de control del simulador (idiomas / ayuda agente) -->
+    <header class="simulator-toolbar" aria-label="Controles del simulador">
+      <span class="simulator-title" data-i18n="app.title">Simulador Equinox EV 2025</span>
+      <div class="lang-switcher" role="group" aria-label="Idioma">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+        <button type="button" class="lang-btn" data-lang="en-US">EN-US</button>
+      </div>
+    </header>
+
+    <!-- Pantalla principal del vehículo (Grid fiel al diagrama) -->
+    <main class="screen-frame" id="vehicle-screen">
+      <div class="infotainment-grid">
+
+        <!-- COLUMNA IZQUIERDA (Sidebar) -->
+        <aside class="sidebar-left" aria-label="Barra lateral de accesos rápidos">
+          <!-- Bloque 1: Cuadro superior grande -->
+          <div class="panel-box sidebar-top-box" data-action="home" title="Home">
+            <div class="placeholder-block fill"></div>
+          </div>
+
+          <!-- Bloque 2: Grilla 3x2 (6 iconos) -->
+          <div class="panel-box sidebar-quick-grid" role="group" aria-label="Accesos rápidos">
+            <button type="button" class="slot-btn" data-slot="quick-1" aria-label="Acceso rápido 1"></button>
+            <button type="button" class="slot-btn" data-slot="quick-2" aria-label="Acceso rápido 2"></button>
+            <button type="button" class="slot-btn" data-slot="quick-3" aria-label="Acceso rápido 3"></button>
+            <button type="button" class="slot-btn" data-slot="quick-4" aria-label="Acceso rápido 4"></button>
+            <button type="button" class="slot-btn" data-slot="quick-5" aria-label="Acceso rápido 5"></button>
+            <button type="button" class="slot-btn" data-slot="quick-6" aria-label="Acceso rápido 6"></button>
+          </div>
+
+          <!-- Bloque 3: Espacio intermedio -->
+          <div class="panel-box sidebar-mid-empty" data-zone="sidebar-mid"></div>
+
+          <!-- Bloque 4: Espacio inferior izquierdo -->
+          <div class="panel-box sidebar-bottom-empty" data-zone="sidebar-bottom"></div>
+        </aside>
+
+        <!-- COLUMNA DERECHA (TopBar + SubBar + Viewport + Empty + BottomBar) -->
+        <section class="main-column" aria-label="Área principal de infoentretenimiento">
+
+          <!-- Fila 1: Top Bar (6 slots izquierda + 7 slots derecha) -->
+          <header class="panel-box top-bar">
+            <div class="top-bar-group top-bar-left" role="group" aria-label="Controles superiores izquierdos">
+              <button type="button" class="top-slot" data-slot="top-l1"></button>
+              <button type="button" class="top-slot" data-slot="top-l2"></button>
+              <button type="button" class="top-slot" data-slot="top-l3"></button>
+              <button type="button" class="top-slot" data-slot="top-l4"></button>
+              <button type="button" class="top-slot" data-slot="top-l5"></button>
+              <button type="button" class="top-slot" data-slot="top-l6"></button>
+            </div>
+
+            <div class="top-bar-spacer" aria-hidden="true"></div>
+
+            <div class="top-bar-group top-bar-right" role="group" aria-label="Indicadores superiores derechos">
+              <button type="button" class="top-slot" data-slot="top-r1"></button>
+              <button type="button" class="top-slot" data-slot="top-r2"></button>
+              <button type="button" class="top-slot" data-slot="top-r3"></button>
+              <button type="button" class="top-slot" data-slot="top-r4"></button>
+              <button type="button" class="top-slot" data-slot="top-r5"></button>
+              <button type="button" class="top-slot" data-slot="top-r6"></button>
+              <button type="button" class="top-slot" data-slot="top-r7"></button>
+            </div>
+          </header>
+
+          <!-- Fila 2: Sub-barra / línea de estado -->
+          <div class="panel-box sub-bar" role="region" aria-label="Sub-barra de estado">
+            <div class="sub-bar-segments">
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+            </div>
+          </div>
+
+          <!-- Fila 3: Contenedor central + columna lateral derecha "Empty" -->
+          <div class="center-row">
+            <main class="panel-box main-viewport" id="main-viewport" tabindex="0" aria-live="polite">
+              <!-- Aquí JS inyectará dinámicamente vistas, iconos, imágenes y guías para el agente -->
+            </main>
+
+            <aside class="panel-box right-empty-rail" data-zone="right-empty">
+              <span class="vertical-label" data-i18n="zones.empty">Empty</span>
+            </aside>
+          </div>
+
+          <!-- Fila 4: Bottom Bar (Clima y controles con separadores diagonales / y \) -->
+          <footer class="panel-box bottom-bar" role="region" aria-label="Barra inferior de climatización">
+            <div class="bottom-track" id="bottom-climate-track">
+              <div class="b-block b-lg" data-b-slot="1"></div>
+              <div class="b-slash slash-fwd" aria-hidden="true"></div>
+
+              <div class="b-block b-md" data-b-slot="2"></div>
+              <div class="b-slash slash-fwd" aria-hidden="true"></div>
+
+              <div class="b-block b-md" data-b-slot="3"></div>
+              <div class="b-slash slash-fwd" aria-hidden="true"></div>
+
+              <div class="b-block b-lg" data-b-slot="4"></div>
+              <div class="b-slash slash-fwd" aria-hidden="true"></div>
+
+              <div class="b-block b-md" data-b-slot="5"></div>
+              <div class="b-slash slash-back" aria-hidden="true"></div>
+
+              <div class="b-block b-md" data-b-slot="6"></div>
+              <div class="b-slash slash-back" aria-hidden="true"></div>
+
+              <div class="b-block b-md" data-b-slot="7"></div>
+              <div class="b-slash slash-back" aria-hidden="true"></div>
+
+              <div class="b-block b-lg" data-b-slot="8"></div>
+              <div class="b-slash slash-back" aria-hidden="true"></div>
+
+              <div class="b-block b-xl" data-b-slot="9"></div>
+            </div>
+          </footer>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

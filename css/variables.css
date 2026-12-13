@@ -1,0 +1,33 @@
+:root {
+  /* Imagen de fondo del simulador */
+  --bg-simulator-image: url("../assets/images/fondo-equinox-ev.png");
+  --sim-aspect-ratio: 16 / 7.4;
+
+  /* Fondo exterior negro y paneles semitransparentes */
+  --bg-outer: #000000;
+  --bg-panel: rgba(230, 230, 230, 0.72);
+  --bg-slot-dark: rgba(110, 110, 110, 0.85);
+  --bg-slot-hover: rgba(88, 88, 88, 0.95);
+  --bg-viewport: rgba(232, 232, 232, 0.65);
+
+  --border-wire: #1e1e1e;
+  --border-accent: transparent;
+  --slash-color: #16a34a;
+  --text-primary: #ffffff;
+  --text-inverse: #000000;
+
+  /* Espaciado y geometría */
+  --gap-main: 10px;
+  --gap-sub: 6px;
+  --pad-panel: 6px;
+  --border-w: 1.5px;
+
+  /* Proporciones */
+  --sidebar-w: clamp(110px, 14.5%, 220px);
+  --right-rail-w: clamp(44px, 5%, 72px);
+  --top-bar-h: clamp(42px, 8%, 68px);
+  --sub-bar-h: clamp(10px, 2%, 18px);
+  --bottom-bar-h: clamp(46px, 9.5%, 76px);
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

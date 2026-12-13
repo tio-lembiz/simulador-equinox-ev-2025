@@ -1,0 +1,41 @@
+/* Estilo base para los iconos SVG dentro de cualquier slot */
+.slot-btn svg,
+.slot-btn img,
+.top-slot svg,
+.top-slot img,
+.b-block svg,
+.b-block img,
+.sim-icon {
+  width: 60%;
+  height: 60%;
+  max-width: 36px;
+  max-height: 36px;
+  object-fit: contain;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: transform 0.15s ease, opacity 0.15s ease, filter 0.15s ease;
+}
+
+/* Efecto hover solo sobre el icono SVG */
+.slot-btn svg:hover,
+.slot-btn img:hover,
+.top-slot svg:hover,
+.top-slot img:hover,
+.b-block svg:hover,
+.b-block img:hover,
+.sim-icon:hover {
+  opacity: 1;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.55));
+}
+
+/* Feedback visual al hacer clic en el icono */
+.slot-btn svg:active,
+.slot-btn img:active,
+.top-slot svg:active,
+.top-slot img:active,
+.b-block svg:active,
+.b-block img:active,
+.sim-icon:active {
+  transform: scale(0.95);
+}
