@@ -33,11 +33,12 @@
   gap: 6px;
 }
 
+/* Lienzo base con la imagen de fondo completa */
 .screen-frame {
   position: relative;
   width: 100%;
   max-width: 96vw;
-  max-height: calc(100dvh - 46px);
+  max-height: calc(100dvh - 44px);
   aspect-ratio: var(--sim-aspect-ratio);
   background-color: #000000;
   background-image: var(--bg-simulator-image);
@@ -45,12 +46,14 @@
   background-repeat: no-repeat;
   background-size: 100% 100%;
   border: none;
-  padding: 8px;
   box-sizing: border-box;
   overflow: hidden;
+
+  /* Encaja el grid dentro del área visible de la pantalla */
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
 }
 
-/* El grid se monta encima de la imagen de fondo */
+/* Grid montado dentro del área segura de la pantalla */
 .infotainment-grid {
   position: relative;
   z-index: 1;
@@ -59,6 +62,8 @@
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   gap: var(--gap-main);
+  border-radius: var(--screen-radius);
+  overflow: hidden;
 }
 
 .panel-box {
